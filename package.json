@@ -1,0 +1,32 @@
+{
+  "name": "amazon-ses-lambda",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf lib deployment lambda-deployment.zip",
+    "package": "npm run build && zip -r lambda-deployment.zip lib node_modules package.json",
+    "tf:init": "terraform init",
+    "tf:plan": "npm run build && terraform plan",
+    "tf:apply": "npm run build && terraform apply",
+    "tf:destroy": "terraform destroy",
+    "deploy": "npm run tf:apply",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "aws-lambda": "^1.0.7",
+    "axios": "^1.11.0",
+    "mailparser": "^3.7.4",
+    "nodemailer": "^6.9.7"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.152",
+    "@types/node": "^20.10.5",
+    "@types/nodemailer": "^6.4.14",
+    "typescript": "^5.9.2"
+  }
+}
